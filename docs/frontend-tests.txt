@@ -1,0 +1,15 @@
+
+> mcp-ch24-threat-modeling-workbench@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-C8amGo
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 77ms
+ ✓ src/learning.test.tsx (10 tests) 208ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  04:11:50
+   Duration  793ms (environment 43%, tests 22%, transform 16%, setup 11%, import 8%)
+

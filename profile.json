@@ -1,0 +1,167 @@
+{
+  "chapter": 24,
+  "title": "Threat Modeling Workbench",
+  "concept": "MCP Threat Modeling and Zero-Trust Security Architecture",
+  "domain": "Cybersecurity",
+  "policy": "Use STRIDE-style threat discovery plus agent/tool-specific abuse cases maintain evidence and ownership.",
+  "entities": [
+    "Asset",
+    "actor",
+    "trust boundary",
+    "threat",
+    "mitigation",
+    "residual risk"
+  ],
+  "capabilities": [
+    {
+      "name": "risk_register",
+      "description": "Calculate a synthetic risk-priority score for human review; record changes only through independent approval.",
+      "server": "primary",
+      "output_model": "RiskRegisterResult",
+      "parameter_schema": {"type": "object", "properties": {"likelihood": {"type": "integer", "default": 3, "minimum": 1, "maximum": 5}, "impact": {"type": "integer", "default": 4, "minimum": 1, "maximum": 5}}, "additionalProperties": false},
+      "example_parameters": {"likelihood": 3, "impact": 4}
+    },
+    {
+      "name": "asset_inventory",
+      "description": "Retrieve the scoped synthetic asset and its review ownership.",
+      "server": "primary",
+      "output_model": "AssetInventoryResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    },
+    {
+      "name": "trust_boundary_modelling",
+      "description": "Return the parsed source and destination components of the declared trust boundary.",
+      "server": "primary",
+      "output_model": "TrustBoundaryResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    },
+    {
+      "name": "threat_catalogue",
+      "description": "Return defensive STRIDE review prompts and mitigations for the synthetic asset.",
+      "server": "primary",
+      "output_model": "ThreatCatalogueResult",
+      "parameter_schema": {"type": "object", "properties": {"include_abuse_case": {"type": "boolean", "default": true}}, "additionalProperties": false},
+      "example_parameters": {"include_abuse_case": true}
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "threats-review",
+  "records": [
+    {
+      "id": "16d0f9ac-45f2-4839-8ecf-f393d6ca1f7a",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Asset / synthetic alpha",
+      "kind": "Asset",
+      "data": {
+        "asset": "MCP domain boundary",
+        "boundary": "Host -> tool server",
+        "mitigation_credit": 4
+      }
+    },
+    {
+      "id": "39b140e1-8d80-4153-9f52-4e93d2268f2b",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Asset / synthetic beta",
+      "kind": "Asset",
+      "data": {
+        "asset": "MCP domain boundary",
+        "boundary": "Host -> tool server",
+        "mitigation_credit": 4
+      }
+    },
+    {
+      "id": "417aa73f-772e-464c-a115-530d415c59ac",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Asset / synthetic alpha",
+      "kind": "Asset",
+      "data": {
+        "asset": "MCP domain boundary",
+        "boundary": "Host -> tool server",
+        "mitigation_credit": 4
+      }
+    },
+    {
+      "id": "91da3436-a0c0-4821-ad22-781554243def",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Asset / synthetic beta",
+      "kind": "Asset",
+      "data": {
+        "asset": "MCP domain boundary",
+        "boundary": "Host -> tool server",
+        "mitigation_credit": 4
+      }
+    }
+  ],
+  "example_parameters": {
+    "likelihood": 3,
+    "impact": 4,
+    "include_abuse_case": true
+  },
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "likelihood": {
+        "type": "integer",
+        "default": 3,
+        "minimum": 1,
+        "maximum": 5
+      },
+      "impact": {
+        "type": "integer",
+        "default": 4,
+        "minimum": 1,
+        "maximum": 5
+      },
+      "include_abuse_case": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "asset": {
+        "type": "string"
+      },
+      "boundary": {
+        "type": "string"
+      },
+      "mitigation_credit": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "asset",
+      "boundary",
+      "mitigation_credit"
+    ]
+  },
+  "ui_port": 5197,
+  "api_port": 8024,
+  "accent": "#34746c",
+  "personas": [
+    "Security architect",
+    "product owner",
+    "red-team analyst"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}
